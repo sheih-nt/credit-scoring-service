@@ -4,17 +4,46 @@ FastAPI-сервис оценивает вероятность серьёзно�
 
 Проект следует структуре примера из RAR и использует обработку данных и логистическую регрессию из выполненного ноутбука практики 3. Сохранённый Pipeline последовательно заполняет пропуски медианой с индикаторами пропусков, масштабирует признаки и вычисляет вероятность при помощи логистической регрессии с балансировкой классов.
 
-## Запуск в PowerShell
+## Скачать проект
+
+Нужны Git и Python 3.13. Docker для локального запуска и тестов не требуется.
+
+```text
+git clone https://github.com/sheih-nt/credit-scoring-service.git
+cd credit-scoring-service
+```
+
+Git создаёт папку `credit-scoring-service` внутри каталога, из которого запущен `git clone`. Например, если запустить его из домашнего каталога Linux, проект окажется в `~/credit-scoring-service`. После `cd` команда `pwd` покажет полный путь.
+
+### Linux
+
+В папке проекта выполните:
+
+```bash
+python3.13 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pytest -q
+.venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8077
+```
+
+Пока сервер работает, откройте [страницу API](http://127.0.0.1:8077/docs) или выполните в другом терминале из той же папки:
+
+```bash
+curl --fail http://127.0.0.1:8077/health
+.venv/bin/python smoke.py --version 1.1.0
+```
+
+### Windows (PowerShell)
 
 ```powershell
-Set-Location -LiteralPath 'C:\Документы\credit-scoring-service'
 python -m venv .venv
 $py = '.\.venv\Scripts\python.exe'
 & $py -m pip install -r requirements.txt
+& $py -m pytest -q
 & $py -m uvicorn app.main:app --host 127.0.0.1 --port 8077
 ```
 
-Две готовые версии уже находятся в `artifacts/`. В чистой копии без артефактов положите `training.csv` в `data/` и запустите `& $py train.py` перед запуском сервиса. Скрипт также принимает `--data <путь>` и `--version 1.1.0`. Чтобы воспроизвести существующие версии, запустите обучение в отдельной копии проекта с пустой папкой `artifacts/`. Скрипт защищает готовые версии от перезаписи.
+Две готовые версии модели входят в репозиторий в папке `artifacts/`. Для запуска и тестов `training.csv` не нужен. Для повторного обучения используйте отдельную копию с пустой папкой `artifacts/`, положите CSV в `data/training.csv` и запустите `python train.py` с Python из своего виртуального окружения. Можно указать другой CSV через `--data <путь>` или выбрать версию через `--version 1.1.0`.
 
 ## API и тесты
 
@@ -50,6 +79,18 @@ Invoke-RestMethod http://127.0.0.1:8077/predict -Method Post -ContentType 'appli
 | 1.1.0 | 0,60 | 0,3229 | 0,5080 | 0,3948 | 0,8038 |
 
 Обе версии используют одинаковый обученный Pipeline. Чтобы выполнить локальный откат, остановите Uvicorn через Ctrl+C и запустите его с предыдущим комплектом артефактов.
+
+На Linux для отката запустите сервер с предыдущей версией:
+
+```bash
+MODEL_VERSION=1.0.0 .venv/bin/python -m uvicorn app.main:app --host 127.0.0.1 --port 8077
+```
+
+Во втором терминале проверьте версию командой `.venv/bin/python smoke.py --version 1.0.0`. Для возврата к версии 1.1.0 остановите сервер и повторите обычную команду запуска.
+
+В PowerShell используйте:
+
+
 
 ```powershell
 $env:MODEL_VERSION = '1.0.0'
