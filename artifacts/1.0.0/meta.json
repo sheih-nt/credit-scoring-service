@@ -1,0 +1,53 @@
+{
+  "model_version": "1.0.0",
+  "algorithm": "LogisticRegression",
+  "pipeline": [
+    "imputer",
+    "scale",
+    "clf"
+  ],
+  "threshold": 0.5,
+  "target": "SeriousDlqin2yrs",
+  "features": [
+    "RevolvingUtilizationOfUnsecuredLines",
+    "age",
+    "NumberOfTime30-59DaysPastDueNotWorse",
+    "DebtRatio",
+    "MonthlyIncome",
+    "NumberOfOpenCreditLinesAndLoans",
+    "NumberOfTimes90DaysLate",
+    "NumberRealEstateLoansOrLines",
+    "NumberOfTime60-89DaysPastDueNotWorse",
+    "NumberOfDependents"
+  ],
+  "trained_at": "2026-12-07T14:52:42.868324+00:00",
+  "scikit_learn_version": "1.6.1",
+  "data": {
+    "file": "training.csv",
+    "sha256": "e333eb8001576d7eb140cdfad9801c6b000ddfa6a528b6268a640230eb2a9994",
+    "raw_rows": 150000,
+    "duplicate_rows_removed": 609,
+    "train_rows": 119512,
+    "validation_rows": 29879,
+    "validation_fraction": 0.2,
+    "stratified": true,
+    "random_state": 42
+  },
+  "metrics": {
+    "precision": 0.19430858159181857,
+    "recall": 0.6548451548451548,
+    "f1": 0.29969139330209166,
+    "accuracy": 0.7949395896783694,
+    "roc_auc": 0.8037505863222404,
+    "confusion_matrix": [
+      [
+        22441,
+        5436
+      ],
+      [
+        691,
+        1311
+      ]
+    ]
+  }
+}

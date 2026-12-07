@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!requirements.txt
+!app/
+!app/**
+!artifacts/
+!artifacts/**
+**/__pycache__/
+**/*.pyc

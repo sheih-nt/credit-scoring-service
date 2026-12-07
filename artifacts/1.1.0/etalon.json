@@ -1,0 +1,97 @@
+[
+  {
+    "request": {
+      "RevolvingUtilizationOfUnsecuredLines": 0.1,
+      "age": 54,
+      "NumberOfTime30-59DaysPastDueNotWorse": 0,
+      "DebtRatio": 0.25,
+      "MonthlyIncome": 6500.0,
+      "NumberOfOpenCreditLinesAndLoans": 8,
+      "NumberOfTimes90DaysLate": 0,
+      "NumberRealEstateLoansOrLines": 1,
+      "NumberOfTime60-89DaysPastDueNotWorse": 0,
+      "NumberOfDependents": 1
+    },
+    "expected": {
+      "probability": 0.3423252290574586,
+      "class": 0,
+      "model_version": "1.1.0"
+    }
+  },
+  {
+    "request": {
+      "RevolvingUtilizationOfUnsecuredLines": 1.1,
+      "age": 26,
+      "NumberOfTime30-59DaysPastDueNotWorse": 2,
+      "DebtRatio": 0.7,
+      "MonthlyIncome": 2300.0,
+      "NumberOfOpenCreditLinesAndLoans": 5,
+      "NumberOfTimes90DaysLate": 2,
+      "NumberRealEstateLoansOrLines": 0,
+      "NumberOfTime60-89DaysPastDueNotWorse": 1,
+      "NumberOfDependents": 0
+    },
+    "expected": {
+      "probability": 0.9482740658748487,
+      "class": 1,
+      "model_version": "1.1.0"
+    }
+  },
+  {
+    "request": {
+      "RevolvingUtilizationOfUnsecuredLines": 0.35,
+      "age": 63,
+      "NumberOfTime30-59DaysPastDueNotWorse": 0,
+      "DebtRatio": 0.4,
+      "MonthlyIncome": null,
+      "NumberOfOpenCreditLinesAndLoans": 6,
+      "NumberOfTimes90DaysLate": 0,
+      "NumberRealEstateLoansOrLines": 1,
+      "NumberOfTime60-89DaysPastDueNotWorse": 0,
+      "NumberOfDependents": null
+    },
+    "expected": {
+      "probability": 0.26022935741127806,
+      "class": 0,
+      "model_version": "1.1.0"
+    }
+  },
+  {
+    "request": {
+      "RevolvingUtilizationOfUnsecuredLines": 0.8,
+      "age": 49,
+      "NumberOfTime30-59DaysPastDueNotWorse": 1,
+      "DebtRatio": 0.45,
+      "MonthlyIncome": 3900.0,
+      "NumberOfOpenCreditLinesAndLoans": 8,
+      "NumberOfTimes90DaysLate": 0,
+      "NumberRealEstateLoansOrLines": 1,
+      "NumberOfTime60-89DaysPastDueNotWorse": 0,
+      "NumberOfDependents": 2
+    },
+    "expected": {
+      "probability": 0.5504422397867356,
+      "class": 0,
+      "model_version": "1.1.0"
+    }
+  },
+  {
+    "request": {
+      "RevolvingUtilizationOfUnsecuredLines": 0.95,
+      "age": 44,
+      "NumberOfTime30-59DaysPastDueNotWorse": 3,
+      "DebtRatio": 0.5,
+      "MonthlyIncome": 4200.0,
+      "NumberOfOpenCreditLinesAndLoans": 9,
+      "NumberOfTimes90DaysLate": 1,
+      "NumberRealEstateLoansOrLines": 1,
+      "NumberOfTime60-89DaysPastDueNotWorse": 2,
+      "NumberOfDependents": 3
+    },
+    "expected": {
+      "probability": 0.9390331837485413,
+      "class": 1,
+      "model_version": "1.1.0"
+    }
+  }
+]
